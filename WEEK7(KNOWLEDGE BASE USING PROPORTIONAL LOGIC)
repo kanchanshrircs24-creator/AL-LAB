@@ -1,0 +1,11 @@
+import itertools
+
+for p, q in itertools.product([True, False], repeat=2):
+    kb = p and ((not p) or q)
+    query = q
+
+    if kb and not query:
+        print("Not Entailed")
+        break
+else:
+    print("Query is Entailed")
