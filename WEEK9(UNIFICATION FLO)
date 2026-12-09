@@ -1,0 +1,23 @@
+def unify(x, y, sub={}):
+    if x == y:
+        return sub
+
+    if x.islower():
+        sub[x] = y
+        return sub
+
+    if y.islower():
+        sub[y] = x
+        return sub
+
+    if isinstance(x, tuple) and isinstance(y, tuple):
+        for a, b in zip(x, y):
+            sub = unify(a, b, sub)
+            if sub is None:
+                return None
+        return sub
+
+    return None
+
+print(unify('x', 'John', {}))
+print(unify(('P','x'), ('P','Ram'), {}))
