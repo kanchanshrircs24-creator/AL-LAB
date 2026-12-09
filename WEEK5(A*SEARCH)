@@ -1,0 +1,21 @@
+import heapq
+
+g = {'A':[('B',1),('C',3)],
+     'B':[('D',2)],
+     'C':[('D',1)],
+     'D':[]}
+
+h = {'A':3,'B':2,'C':1,'D':0}
+
+def astar(start, goal):
+    q = [(h[start], 0, start, [start])]
+    while q:
+        f, cost, node, path = heapq.heappop(q)
+        if node == goal:
+            print("Path:", path, "Cost:", cost)
+            return
+        for nxt, w in g[node]:
+            heapq.heappush(q, (cost+w+h[nxt],
+                              cost+w, nxt, path+[nxt]))
+
+astar('A', 'D')
