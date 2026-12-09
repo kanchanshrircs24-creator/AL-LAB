@@ -1,0 +1,20 @@
+facts = {'A', 'B'}
+
+rules = [
+    ({'A', 'B'}, 'C'),
+    ({'C'}, 'D'),
+    ({'D'}, 'E')
+]
+
+while True:
+    old = len(facts)
+
+    for condition, result in rules:
+        if condition.issubset(facts):
+            facts.add(result)
+
+    if len(facts) == old:
+        break
+
+print("Facts:", facts)
+print("Query D:", 'D' in facts)
