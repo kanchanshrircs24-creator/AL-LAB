@@ -1,0 +1,16 @@
+import random, math
+
+def f(x):
+    return -(x-5)**2 + 25
+
+x = 0
+t = 100
+
+while t > 0.1:
+    n = x + random.choice([-1, 1])
+    if random.random() < math.exp((f(n)-f(x))/t):
+        x = n
+    t *= 0.95
+
+print("Best solution:", x)
+print("Value:", f(x))
