@@ -1,0 +1,26 @@
+from collections import deque
+
+start = (1,2,3,4,0,6,7,5,8)
+goal = (1,2,3,4,5,6,7,8,0)
+
+q = deque([(start, [])])
+seen = {start}
+
+while q:
+    s, path = q.popleft()
+
+    if s == goal:
+        print("Solution:", path + [s])
+        break
+
+    z = s.index(0)
+    for n in [z-3, z+3, z-1, z+1]:
+        if 0 <= n < 9 and (abs(n-z) == 3 or n//3 == z//3):
+            a = list(s)
+            a[z], a[n] = a[n], a[z]
+            t = tuple(a)
+            if t not in seen:
+                seen.add(t)
+                q.append((t, path + [s]))
+else:
+    print("No solution")
