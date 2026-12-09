@@ -1,0 +1,14 @@
+g = {'A':['B','C'], 'B':['D'],
+     'C':['E'], 'D':[], 'E':[]}
+
+h = {'A':1,'B':3,'C':2,'D':5,'E':4}
+
+def hill(s):
+    while g[s]:
+        n = max(g[s], key=lambda x: h[x])
+        if h[n] <= h[s]:
+            break
+        s = n
+    print("Best state:", s)
+
+hill('A')
