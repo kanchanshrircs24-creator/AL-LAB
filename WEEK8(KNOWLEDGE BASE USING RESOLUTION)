@@ -1,0 +1,30 @@
+def resolve(c1, c2):
+    result = []
+    for x in c1:
+        for y in c2:
+            if x == '!' + y or y == '!' + x:
+                r = (c1 | c2) - {x, y}
+                result.append(r)
+    return result
+
+clauses = [
+    {'P'},
+    {'!P', 'Q'},
+    {'!Q'}
+]
+
+while True:
+    new = []
+    for i in range(len(clauses)):
+        for j in range(i+1, len(clauses)):
+            new += resolve(clauses[i], clauses[j])
+
+    if set() in new:
+        print("Query proved")
+        break
+
+    if not new or all(x in clauses for x in new):
+        print("Cannot prove")
+        break
+
+    clauses += [x for x in new if x not in clauses]
